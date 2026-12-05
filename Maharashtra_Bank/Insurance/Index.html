@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance | Bank of Maharashtra</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #202d40;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    color: #e87519;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    display: block;
+    font-size: 11px;
+    color: #253b61;
+}
+
+nav a {
+    text-decoration: none;
+    color: #253b61;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e87519;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102e57, #245b91);
+    color: white;
+    padding: 75px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    line-height: 1.8;
+    color: #e2eaf5;
+}
+
+.hero button {
+    margin-top: 25px;
+    background: #f58220;
+    border: none;
+    padding: 13px 25px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero-icon {
+    font-size: 110px;
+}
+
+section {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 29px;
+    color: #15385f;
+}
+
+.section-title p {
+    margin-top: 10px;
+    color: #718096;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px #00000008;
+    border-bottom: 3px solid #ed831f;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px #00000015;
+}
+
+.card .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #15385f;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #718096;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card button {
+    margin-top: 20px;
+    background: #15385f;
+    color: white;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.partners {
+    background: white;
+}
+
+.partner-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.partner {
+    background: #f4f6fa;
+    padding: 18px 25px;
+    border-radius: 7px;
+    color: #25466d;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.enquiry {
+    background: #f0f4f9;
+}
+
+.form-container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d5dce6;
+    border-radius: 5px;
+}
+
+.form-container button {
+    background: #e87519;
+    color: white;
+    border: none;
+    padding: 13px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+footer {
+    background: #102e57;
+    color: white;
+    padding: 30px 8%;
+    text-align: center;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #ffb66e;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero-icon {
+        font-size: 70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        BANK OF MAHARASHTRA
+        <span>One Family One Bank</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#insurance">Insurance</a>
+        <a href="#partners">Partners</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Protect Your Future With Us</h1>
+        <p>
+            Explore insurance solutions designed to help protect
+            your family, health and valuable assets.
+            Choose suitable insurance options through
+            Bank of Maharashtra.
+        </p>
+
+        <button onclick="document.getElementById('insurance').scrollIntoView({behavior:'smooth'})">
+            Explore Insurance
+        </button>
+    </div>
+
+    <div class="hero-icon">🛡️</div>
+</div>
+
+<section id="insurance">
+    <div class="section-title">
+        <h2>Our Insurance Services</h2>
+        <p>Explore insurance categories to find suitable protection.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">👨‍👩‍👧</div>
+            <h3>Life Insurance</h3>
+            <p>
+                Financial protection for your family
+                and support for long-term financial goals.
+            </p>
+            <button onclick="selectInsurance('Life Insurance')">
+                Know More
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏥</div>
+            <h3>Health Insurance</h3>
+            <p>
+                Explore health insurance solutions
+                for medical expenses and healthcare needs.
+            </p>
+            <button onclick="selectInsurance('Health Insurance')">
+                Know More
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚗</div>
+            <h3>General Insurance</h3>
+            <p>
+                Explore insurance options for vehicles,
+                property and other valuable assets.
+            </p>
+            <button onclick="selectInsurance('General Insurance')">
+                Know More
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="partners" id="partners">
+    <div class="section-title">
+        <h2>Our Insurance Partners</h2>
+        <p>Insurance companies associated with the bank.</p>
+    </div>
+
+    <div class="partner-list">
+        <div class="partner">LIC of India</div>
+        <div class="partner">Aviva Life Insurance</div>
+        <div class="partner">Aditya Birla Sun Life</div>
+        <div class="partner">United India Insurance</div>
+        <div class="partner">Generali Central</div>
+        <div class="partner">Bajaj General Insurance</div>
+        <div class="partner">ManipalCigna</div>
+        <div class="partner">Star Health</div>
+    </div>
+</section>
+
+<section class="enquiry" id="contact">
+    <div class="section-title">
+        <h2>Insurance Enquiry</h2>
+        <p>Submit your interest to learn more about insurance services.</p>
+    </div>
+
+    <div class="form-container">
+        <form id="enquiryForm">
+
+            <input type="text" id="name"
+                placeholder="Full Name" required>
+
+            <input type="email" id="email"
+                placeholder="Email Address" required>
+
+            <input type="tel" id="phone"
+                placeholder="Mobile Number"
+                pattern="[0-9]{10}" required>
+
+            <select id="type" required>
+                <option value="">Select Insurance Type</option>
+                <option>Life Insurance</option>
+                <option>Health Insurance</option>
+                <option>General Insurance</option>
+            </select>
+
+            <textarea id="message"
+                placeholder="Your Message"
+                rows="4"></textarea>
+
+            <button type="submit">Submit Enquiry</button>
+
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h3>Bank of Maharashtra</h3>
+    <p>One Family One Bank</p>
+    <p>Insurance Services | Customer Support</p>
+    <p>
+        Official Website:
+        <a href="https://bankofmaharashtra.bank.in/"
+           target="_blank">Visit Bank Website</a>
+    </p>
+    <p>© 2026 Bank of Maharashtra. Demo webpage.</p>
+</footer>
+
+<script>
+
+function selectInsurance(type) {
+    document.getElementById("type").value = type;
+
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+document.getElementById("enquiryForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    alert("Thank you " + name +
+    "! Your demo enquiry has been submitted.");
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>

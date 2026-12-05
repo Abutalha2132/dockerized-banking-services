@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loans | Bank of Maharashtra</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #26364d;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px #0001;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e87519;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    color: #193b65;
+}
+
+nav a {
+    text-decoration: none;
+    margin-left: 22px;
+    color: #193b65;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e87519;
+}
+
+.hero {
+    background: linear-gradient(120deg, #16375f, #27649b);
+    color: white;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #e1e9f3;
+    line-height: 1.8;
+}
+
+.hero button {
+    background: #f58220;
+    border: none;
+    padding: 14px 25px;
+    color: white;
+    border-radius: 5px;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.hero-icon {
+    font-size: 110px;
+}
+
+section {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 29px;
+    color: #193b65;
+}
+
+.section-title p {
+    margin-top: 10px;
+    color: #7c899b;
+}
+
+.loan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.loan-card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 10px;
+    border-bottom: 3px solid #ed831f;
+    box-shadow: 0 4px 15px #00000008;
+    transition: .3s;
+}
+
+.loan-card:hover {
+    transform: translateY(-5px);
+}
+
+.loan-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.loan-card h3 {
+    color: #193b65;
+    margin-bottom: 12px;
+}
+
+.loan-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #778397;
+}
+
+.loan-card button {
+    background: #193b65;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+.calculator {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 850px;
+    margin: auto;
+    box-shadow: 0 4px 18px #00000009;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.field {
+    margin-bottom: 25px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+    color: #193b65;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9e0e8;
+    border-radius: 5px;
+}
+
+.field input[type=range] {
+    padding: 0;
+    accent-color: #e87519;
+}
+
+.result {
+    background: #17385f;
+    color: white;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.result p {
+    color: #d6e1ef;
+    margin-bottom: 10px;
+}
+
+.result h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.enquiry {
+    background: #edf2f8;
+}
+
+.form-box {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px #0001;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d5dce6;
+    border-radius: 5px;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 13px;
+    background: #e87519;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.info {
+    background: #fff5e9;
+    border-left: 4px solid #e87519;
+    padding: 18px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+footer {
+    background: #17385f;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #ffb36e;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero-icon {
+        font-size: 75px;
+    }
+
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        BANK OF MAHARASHTRA
+        <small>ONE FAMILY ONE BANK</small>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#loans">Loans</a>
+        <a href="#calculator">EMI Calculator</a>
+        <a href="#enquiry">Apply Now</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Make Your Dreams Come True</h1>
+
+        <p>
+            Explore loan solutions for your home, education,
+            personal needs, vehicle and business.
+            Find a suitable financing option with Bank of Maharashtra.
+        </p>
+
+        <button onclick="document.getElementById('loans').scrollIntoView({behavior:'smooth'})">
+            Explore Our Loans
+        </button>
+    </div>
+
+    <div class="hero-icon">🏦</div>
+</div>
+
+<!-- LOAN SERVICES -->
+
+<section id="loans">
+
+    <div class="section-title">
+        <h2>Our Loan Services</h2>
+        <p>Choose a loan category that matches your financial needs.</p>
+    </div>
+
+    <div class="loan-grid">
+
+        <div class="loan-card">
+            <div class="loan-icon">🏠</div>
+            <h3>Home Loan</h3>
+            <p>
+                Finance your dream home with housing loan options
+                for purchasing, constructing or renovating a house.
+            </p>
+            <button onclick="selectLoan('Home Loan')">Apply Now</button>
+        </div>
+
+        <div class="loan-card">
+            <div class="loan-icon">👤</div>
+            <h3>Personal Loan</h3>
+            <p>
+                Financial assistance for personal expenses,
+                emergencies and other eligible requirements.
+            </p>
+            <button onclick="selectLoan('Personal Loan')">Apply Now</button>
+        </div>
+
+        <div class="loan-card">
+            <div class="loan-icon">🎓</div>
+            <h3>Education Loan</h3>
+            <p>
+                Financial support for eligible higher education
+                expenses in India and abroad.
+            </p>
+            <button onclick="selectLoan('Education Loan')">Apply Now</button>
+        </div>
+
+        <div class="loan-card">
+            <div class="loan-icon">🚗</div>
+            <h3>Vehicle Loan</h3>
+            <p>
+                Explore financing options for purchasing
+                eligible new or used vehicles.
+            </p>
+            <button onclick="selectLoan('Vehicle Loan')">Apply Now</button>
+        </div>
+
+        <div class="loan-card">
+            <div class="loan-icon">💼</div>
+            <h3>Business Loan</h3>
+            <p>
+                Explore financial solutions for business expansion,
+                working capital and eligible business requirements.
+            </p>
+            <button onclick="selectLoan('Business Loan')">Apply Now</button>
+        </div>
+
+        <div class="loan-card">
+            <div class="loan-icon">🌾</div>
+            <h3>Agriculture Loan</h3>
+            <p>
+                Financing options for eligible agricultural
+                and allied activities.
+            </p>
+            <button onclick="selectLoan('Agriculture Loan')">Apply Now</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- EMI CALCULATOR -->
+
+<section id="calculator" style="background:#edf2f8">
+
+    <div class="section-title">
+        <h2>EMI Calculator</h2>
+        <p>Calculate your estimated monthly loan instalment.</p>
+    </div>
+
+    <div class="calculator">
+
+        <div class="calculator-grid">
+
+            <div>
+
+                <div class="field">
+                    <label>Loan Amount (₹)</label>
+                    <input type="number" id="principal"
+                        value="1000000" min="1000"
+                        oninput="calculateEMI()">
+                </div>
+
+                <div class="field">
+                    <label>Interest Rate (% per year)</label>
+                    <input type="number" id="rate"
+                        value="8.5" min="0" max="50" step="0.1"
+                        oninput="calculateEMI()">
+                </div>
+
+                <div class="field">
+                    <label>Loan Tenure (Years)</label>
+                    <input type="number" id="years"
+                        value="20" min="1" max="40"
+                        oninput="calculateEMI()">
+                </div>
+
+            </div>
+
+            <div class="result">
+
+                <p>Estimated Monthly EMI</p>
+                <h2 id="emi">₹ 8,678</h2>
+
+                <p>Total Interest Payable</p>
+                <h3 id="interest">₹ 10,82,720</h3>
+
+                <br>
+
+                <p>Total Payment</p>
+                <h3 id="total">₹ 20,82,720</h3>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+
+<section class="enquiry" id="enquiry">
+
+    <div class="section-title">
+        <h2>Loan Enquiry Form</h2>
+        <p>Submit your interest to learn more about loan services.</p>
+    </div>
+
+    <div class="form-box">
+
+        <form id="loanForm">
+
+            <input type="text" id="name"
+                placeholder="Full Name" required>
+
+            <input type="email" id="email"
+                placeholder="Email Address" required>
+
+            <input type="tel" id="phone"
+                placeholder="Mobile Number"
+                pattern="[0-9]{10}" required>
+
+            <select id="loanType" required>
+                <option value="">Select Loan Type</option>
+                <option>Home Loan</option>
+                <option>Personal Loan</option>
+                <option>Education Loan</option>
+                <option>Vehicle Loan</option>
+                <option>Business Loan</option>
+                <option>Agriculture Loan</option>
+            </select>
+
+            <input type="number" id="loanAmount"
+                placeholder="Required Loan Amount (₹)" required min="1">
+
+            <textarea id="message"
+                placeholder="Additional Information"
+                rows="4"></textarea>
+
+            <button type="submit">Submit Enquiry</button>
+
+        </form>
+    </div>
+
+</section>
+
+<section>
+    <div class="info">
+        <strong>Important Information:</strong>
+        Loan approval, interest rates, eligibility and repayment
+        conditions depend on the applicable bank scheme and
+        the bank's assessment. EMI calculations are illustrative only.
+        Submitting this demo enquiry does not constitute a loan application.
+    </div>
+</section>
+
+<footer>
+    <h3>Bank of Maharashtra</h3>
+    <p>One Family One Bank</p>
+    <p>Loan Services | Customer Support</p>
+    <p>
+        Official Website:
+        <a href="https://bankofmaharashtra.bank.in/"
+        target="_blank">Visit Bank Website</a>
+    </p>
+    <p>© 2026 Bank of Maharashtra Loan Demo</p>
+</footer>
+
+<script>
+
+// EMI CALCULATOR
+
+function calculateEMI() {
+
+    const P = Number(document.getElementById("principal").value);
+    const annualRate = Number(document.getElementById("rate").value);
+    const years = Number(document.getElementById("years").value);
+
+    if(P <= 0 || annualRate < 0 || annualRate > 50 ||
+       years <= 0 || years > 40) {
+        document.getElementById("emi").innerText = "Invalid input";
+        return;
+    }
+
+    const r = annualRate / 12 / 100;
+    const n = years * 12;
+
+    let emi;
+
+    if(r === 0) {
+        emi = P / n;
+    } else {
+        emi = P * r * Math.pow(1+r,n) /
+        (Math.pow(1+r,n)-1);
+    }
+
+    const total = emi * n;
+    const interest = total - P;
+
+    const format = value =>
+        "₹ " + value.toLocaleString("en-IN", {
+            maximumFractionDigits: 0
+        });
+
+    document.getElementById("emi").innerText = format(emi);
+    document.getElementById("interest").innerText = format(interest);
+    document.getElementById("total").innerText = format(total);
+}
+
+// LOAN SELECTION
+
+function selectLoan(type) {
+
+    document.getElementById("loanType").value = type;
+
+    document.getElementById("enquiry").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// ENQUIRY FORM
+
+document.getElementById("loanForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    alert(
+        "Thank you " + name +
+        "! Your demo loan enquiry has been submitted."
+    );
+
+    this.reset();
+});
+
+calculateEMI();
+
+</script>
+
+</body>
+</html>

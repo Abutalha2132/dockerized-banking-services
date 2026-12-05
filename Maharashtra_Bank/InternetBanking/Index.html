@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOM Internet Banking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fa;
+    color: #26364d;
+}
+
+header {
+    background: white;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px #0001;
+}
+
+.logo {
+    color: #e87519;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    color: #173d67;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-right button {
+    background: #e87519;
+    border: none;
+    padding: 10px 18px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
+
+.sidebar {
+    width: 240px;
+    background: #17385f;
+    color: white;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #ffb36e;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    padding: 14px;
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #e87519;
+}
+
+main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #17385f;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #8390a0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stat-card p {
+    color: #8793a4;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #17385f;
+    margin-top: 13px;
+}
+
+.content-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.content-card h3 {
+    color: #17385f;
+    margin-bottom: 20px;
+}
+
+.account-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.detail p:first-child {
+    font-size: 12px;
+    color: #8994a3;
+    margin-bottom: 7px;
+}
+
+.detail p:last-child {
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    color: #8390a0;
+}
+
+.credit {
+    color: #15985d;
+    font-weight: bold;
+}
+
+.debit {
+    color: #dc4848;
+    font-weight: bold;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.action {
+    background: #f5f7fb;
+    padding: 22px 10px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.action:hover {
+    background: #fff0e3;
+    transform: translateY(-3px);
+}
+
+.action span {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.action p {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.form-box {
+    max-width: 550px;
+}
+
+.form-box input,
+.form-box select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    border: 1px solid #d8dfe8;
+    border-radius: 5px;
+}
+
+.form-box label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #e87519;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.notice {
+    background: #fff5e9;
+    padding: 15px;
+    border-left: 4px solid #e87519;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 20px;
+    background: #17385f;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px;
+    }
+
+    .header-right span {
+        display: none;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .sidebar h3 {
+        display: none;
+    }
+
+    .sidebar button {
+        width: auto;
+        white-space: nowrap;
+        margin: 0 3px;
+        padding: 12px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .account-details {
+        grid-template-columns: 1fr;
+    }
+
+    th, td {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        BANK OF MAHARASHTRA
+        <small>ONE FAMILY ONE BANK</small>
+    </div>
+
+    <div class="header-right">
+        <span>Welcome, Customer</span>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h3>INTERNET BANKING</h3>
+
+    <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+    <button onclick="showPage('accounts',this)">🏦 My Accounts</button>
+    <button onclick="showPage('transfer',this)">💸 Fund Transfer</button>
+    <button onclick="showPage('beneficiary',this)">👥 Beneficiary</button>
+    <button onclick="showPage('transactions',this)">📄 Transactions</button>
+    <button onclick="showPage('bills',this)">🧾 Bill Payments</button>
+    <button onclick="showPage('deposits',this)">💰 Fixed Deposits</button>
+    <button onclick="showPage('loans',this)">🏡 Loan Services</button>
+    <button onclick="showPage('profile',this)">👤 My Profile</button>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<div class="page active" id="dashboard">
+
+    <div class="welcome">
+        <h2>Welcome to Internet Banking</h2>
+        <p>Manage your banking activities securely from one place.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Account Balance</p>
+            <h2 id="dashBalance">₹ 1,25,450.00</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Account Number</p>
+            <h2>XXXX XXXX 4521</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Account Type</p>
+            <h2>Savings Account</h2>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+        <h3>Quick Services</h3>
+
+        <div class="action-grid">
+            <div class="action" onclick="navigate('transfer')">
+                <span>💸</span><p>Fund Transfer</p>
+            </div>
+
+            <div class="action" onclick="navigate('beneficiary')">
+                <span>👥</span><p>Add Beneficiary</p>
+            </div>
+
+            <div class="action" onclick="navigate('bills')">
+                <span>🧾</span><p>Bill Payment</p>
+            </div>
+
+            <div class="action" onclick="navigate('transactions')">
+                <span>📄</span><p>Mini Statement</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h3>Recent Transactions</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="recentTransactions">
+                <tr>
+                    <td>Salary Credit</td>
+                    <td>06 Dec 2026</td>
+                    <td class="credit">+ ₹25,000</td>
+                    <td>Success</td>
+                </tr>
+                <tr>
+                    <td>Electricity Bill</td>
+                    <td>05 Dec 2026</td>
+                    <td class="debit">- ₹1,250</td>
+                    <td>Success</td>
+                </tr>
+                <tr>
+                    <td>Online Shopping</td>
+                    <td>04 Dec 2026</td>
+                    <td class="debit">- ₹2,500</td>
+                    <td>Success</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ACCOUNTS -->
+
+<div class="page" id="accounts">
+    <div class="content-card">
+        <h3>My Account Details</h3>
+
+        <div class="account-details">
+            <div class="detail">
+                <p>Account Holder</p>
+                <p>Demo Customer</p>
+            </div>
+            <div class="detail">
+                <p>Account Number</p>
+                <p>XXXX XXXX 4521</p>
+            </div>
+            <div class="detail">
+                <p>Account Type</p>
+                <p>Savings Account</p>
+            </div>
+            <div class="detail">
+                <p>IFSC Code</p>
+                <p>MAHB000XXXX</p>
+            </div>
+            <div class="detail">
+                <p>Branch</p>
+                <p>Pune Main Branch</p>
+            </div>
+            <div class="detail">
+                <p>Available Balance</p>
+                <p id="accountBalance">₹ 1,25,450.00</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FUND TRANSFER -->
+
+<div class="page" id="transfer">
+    <div class="content-card">
+        <h3>Fund Transfer</h3>
+
+        <div class="form-box">
+            <label>Transfer Type</label>
+            <select id="transferType">
+                <option>NEFT</option>
+                <option>RTGS</option>
+                <option>IMPS</option>
+            </select>
+
+            <label>Beneficiary Name</label>
+            <input id="receiver" placeholder="Enter beneficiary name">
+
+            <label>Account Number</label>
+            <input id="receiverAccount" placeholder="Enter account number">
+
+            <label>IFSC Code</label>
+            <input id="receiverIFSC" placeholder="Enter IFSC code">
+
+            <label>Amount (₹)</label>
+            <input type="number" id="transferAmount" placeholder="Enter amount">
+
+            <button class="primary-btn" onclick="transferMoney()">
+                Transfer Money
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- BENEFICIARY -->
+
+<div class="page" id="beneficiary">
+    <div class="content-card">
+        <h3>Add Beneficiary</h3>
+
+        <div class="form-box">
+            <label>Beneficiary Name</label>
+            <input id="benName" placeholder="Enter full name">
+
+            <label>Account Number</label>
+            <input id="benAccount" placeholder="Enter account number">
+
+            <label>IFSC Code</label>
+            <input id="benIFSC" placeholder="Enter IFSC">
+
+            <button class="primary-btn" onclick="addBeneficiary()">
+                Add Beneficiary
+            </button>
+        </div>
+
+        <h3 style="margin-top:30px">Saved Beneficiaries</h3>
+        <div id="beneficiaryList">No beneficiaries added.</div>
+    </div>
+</div>
+
+<!-- TRANSACTIONS -->
+
+<div class="page" id="transactions">
+    <div class="content-card">
+        <h3>Transaction History</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="allTransactions"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- BILLS -->
+
+<div class="page" id="bills">
+    <div class="content-card">
+        <h3>Bill Payments</h3>
+
+        <div class="form-box">
+            <label>Select Bill Type</label>
+            <select id="billType">
+                <option>Electricity</option>
+                <option>Water</option>
+                <option>Mobile Recharge</option>
+                <option>DTH Recharge</option>
+            </select>
+
+            <label>Consumer / Customer Number</label>
+            <input id="consumer" placeholder="Enter customer number">
+
+            <label>Amount</label>
+            <input type="number" id="billAmount" placeholder="Enter amount">
+
+            <button class="primary-btn" onclick="payBill()">
+                Pay Bill
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- DEPOSITS -->
+
+<div class="page" id="deposits">
+    <div class="content-card">
+        <h3>Fixed Deposit Services</h3>
+        <p>Explore fixed deposit options and plan your savings.</p>
+        <br>
+        <button class="primary-btn" onclick="alert('Demo: FD enquiry selected')">
+            Open Fixed Deposit - Demo
+        </button>
+    </div>
+</div>
+
+<!-- LOANS -->
+
+<div class="page" id="loans">
+    <div class="content-card">
+        <h3>Loan Services</h3>
+        <div class="action-grid">
+            <div class="action"><span>🏠</span><p>Home Loan</p></div>
+            <div class="action"><span>🚗</span><p>Vehicle Loan</p></div>
+            <div class="action"><span>🎓</span><p>Education Loan</p></div>
+            <div class="action"><span>💼</span><p>Personal Loan</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- PROFILE -->
+
+<div class="page" id="profile">
+    <div class="content-card">
+        <h3>My Profile</h3>
+
+        <div class="account-details">
+            <div class="detail">
+                <p>Customer Name</p>
+                <p>Demo Customer</p>
+            </div>
+            <div class="detail">
+                <p>Registered Email</p>
+                <p>customer@example.com</p>
+            </div>
+            <div class="detail">
+                <p>Mobile Number</p>
+                <p>XXXXXX4521</p>
+            </div>
+            <div class="detail">
+                <p>Customer ID</p>
+                <p>DEMO12345</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="notice">
+    This is a frontend demonstration using sample banking information.
+    No real money transfers or banking operations are performed.
+</div>
+
+</main>
+</div>
+
+<footer>
+    Bank of Maharashtra | Internet Banking Demo | © 2026
+</footer>
+
+<script>
+
+let balance = 125450;
+let transactions = [
+    {name:"Salary Credit", date:"06 Dec 2026", amount:25000, type:"credit"},
+    {name:"Electricity Bill", date:"05 Dec 2026", amount:1250, type:"debit"},
+    {name:"Online Shopping", date:"04 Dec 2026", amount:2500, type:"debit"}
+];
+
+let beneficiaries = [];
+
+function showPage(page, button) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if(button) button.classList.add("active");
+
+    if(page === "transactions") renderTransactions();
+}
+
+function navigate(page) {
+    const button = [...document.querySelectorAll(".sidebar button")]
+        .find(b => b.getAttribute("onclick")?.includes("'" + page + "'"));
+
+    showPage(page, button);
+}
+
+function updateBalance() {
+    const formatted = "₹ " + balance.toLocaleString("en-IN", {
+        minimumFractionDigits: 2
+    });
+
+    document.getElementById("dashBalance").innerText = formatted;
+    document.getElementById("accountBalance").innerText = formatted;
+}
+
+function addTransaction(name, amount, type) {
+    transactions.unshift({
+        name,
+        date: "Today",
+        amount,
+        type
+    });
+
+    renderRecent();
+}
+
+function renderRecent() {
+    document.getElementById("recentTransactions").innerHTML =
+        transactions.slice(0, 5).map(t => `
+            <tr>
+                <td>${t.name}</td>
+                <td>${t.date}</td>
+                <td class="${t.type}">
+                    ${t.type === "credit" ? "+" : "-"} ₹${t.amount.toLocaleString("en-IN")}
+                </td>
+                <td>Success</td>
+            </tr>
+        `).join("");
+}
+
+function renderTransactions() {
+    document.getElementById("allTransactions").innerHTML =
+        transactions.map(t => `
+            <tr>
+                <td>${t.name}</td>
+                <td>${t.date}</td>
+                <td class="${t.type}">
+                    ${t.type === "credit" ? "+" : "-"} ₹${t.amount.toLocaleString("en-IN")}
+                </td>
+                <td>Success</td>
+            </tr>
+        `).join("");
+}
+
+function transferMoney() {
+    const name = document.getElementById("receiver").value.trim();
+    const account = document.getElementById("receiverAccount").value.trim();
+    const ifsc = document.getElementById("receiverIFSC").value.trim();
+    const amount = Number(document.getElementById("transferAmount").value);
+
+    if(!name || !account || !ifsc || !amount || amount <= 0) {
+        alert("Please enter all valid details.");
+        return;
+    }
+
+    if(amount > balance) {
+        alert("Insufficient demo balance.");
+        return;
+    }
+
+    if(!confirm("Confirm demo transfer of ₹" + amount + "?")) return;
+
+    balance -= amount;
+    updateBalance();
+
+    addTransaction("Transfer to " + name, amount, "debit");
+
+    alert("Demo transfer completed successfully!");
+
+    document.getElementById("receiver").value = "";
+    document.getElementById("receiverAccount").value = "";
+    document.getElementById("receiverIFSC").value = "";
+    document.getElementById("transferAmount").value = "";
+}
+
+function addBeneficiary() {
+    const name = document.getElementById("benName").value.trim();
+    const account = document.getElementById("benAccount").value.trim();
+    const ifsc = document.getElementById("benIFSC").value.trim();
+
+    if(!name || !account || !ifsc) {
+        alert("Please fill all beneficiary details.");
+        return;
+    }
+
+    beneficiaries.push({name, account, ifsc});
+
+    document.getElementById("beneficiaryList").innerHTML =
+        beneficiaries.map(b => `
+            <div style="padding:12px;border-bottom:1px solid #eee">
+                <b>${b.name}</b><br>
+                Account: ${b.account}<br>
+                IFSC: ${b.ifsc}
+            </div>
+        `).join("");
+
+    document.getElementById("benName").value = "";
+    document.getElementById("benAccount").value = "";
+    document.getElementById("benIFSC").value = "";
+
+    alert("Beneficiary added to this demo.");
+}
+
+function payBill() {
+    const type = document.getElementById("billType").value;
+    const consumer = document.getElementById("consumer").value.trim();
+    const amount = Number(document.getElementById("billAmount").value);
+
+    if(!consumer || !amount || amount <= 0) {
+        alert("Enter valid bill details.");
+        return;
+    }
+
+    if(amount > balance) {
+        alert("Insufficient demo balance.");
+        return;
+    }
+
+    if(!confirm("Confirm demo bill payment of ₹" + amount + "?")) return;
+
+    balance -= amount;
+    updateBalance();
+    addTransaction(type + " Bill Payment", amount, "debit");
+
+    alert("Demo bill payment completed.");
+
+    document.getElementById("consumer").value = "";
+    document.getElementById("billAmount").value = "";
+}
+
+function logout() {
+    alert("You have logged out of the demo portal.");
+    location.reload();
+}
+
+updateBalance();
+renderRecent();
+
+</script>
+
+</body>
+</html>
